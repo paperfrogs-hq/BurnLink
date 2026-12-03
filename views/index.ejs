@@ -212,7 +212,11 @@
     }
     .hero-top h1 em { font-style: normal; color: #eb583d; }
     .hero-top p { font-size: 0.9rem; color: #888; max-width: 440px; margin: 0 auto; line-height: 1.55; }
-
+    .christmas-badge {
+      display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 1.25rem;
+      padding: 0.4rem 0.8rem; border: 1px solid #26352a; background: #101711;
+      color: #c6d6c9; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+    }
 
     /* ── Form grid ── */
     .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; padding-top: 4rem; }
@@ -447,6 +451,11 @@
             </div>
           </div>
         </div>
+        <% const today = new Date(); if (today.getMonth() === 11 && today.getDate() === 25) { %>
+          <div class="christmas-badge" aria-label="Merry Christmas from BurnLink">
+            <span>Merry Christmas from BurnLink</span>
+          </div>
+        <% } %>
         <h1>The file link that<br><em>burns itself.</em></h1>
         <p>Encrypted in your browser. Delivered once. Permanently deleted on access. No accounts, no logs, no trace.</p>
       </div>
