@@ -127,13 +127,19 @@
       o.phase += 0.012 * dt;
       o.y += o.v * k * (o.r * 0.5 + 0.7);
       o.x += (o.drift + Math.sin(o.phase) * 0.4) * k;
-      if (o.y > h + o.r) objs[i] = make(false);
+      if (o.y > h + o.r) {
+        objs[i] = make(false);
+        continue;
+      }
       if (o.x < -15) o.x = w + 15;
       else if (o.x > w + 15) o.x = -15;
 
+      var fadeProgress = Math.max(0, Math.min(1, (o.y / h - 0.8) / 0.2));
+      var fade = 1 - fadeProgress * fadeProgress * (3 - 2 * fadeProgress);
       ctx.save();
       ctx.translate(o.x, o.y);
       ctx.rotate(o.phase * 0.3);
+      ctx.globalAlpha = fade;
       if (o.type === "snow") {
         ctx.fillStyle = "rgba(255,255,255," + o.a + ")";
         ctx.beginPath();
